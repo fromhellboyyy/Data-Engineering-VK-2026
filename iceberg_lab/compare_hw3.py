@@ -1,55 +1,83 @@
+import itertools
 import json
 import statistics
+from collections import Counter
 
 import config
 from common import get_catalog
 
+NAMES = {1: "ОДИНОЧНЫЕ НАВЫКИ", 2: "ПАРЫ", 3: "ТРОЙКИ"}
 
-def hw3_median(vac, parts):
-    vals = [v["salary"] for v in vac if v["salary"] is not None and set(parts) <= set(str(s).strip() for s in v["skills"])]
-    return (round(statistics.median(vals)), len(vals)) if vals else (None, 0)
+
+def hw3_salary(sf, st):
+    if sf is None and st is None:
+        return None
+    a = int(sf or 0)
+    b = int(st or 0)
+    return (a + b) / 2 if b else a
+
+
+def count_stacks(rows):
+    out = {1: Counter(), 2: Counter(), 3: Counter()}
+    for r in rows:
+        sk = sorted(set(r["skills"] or []))
+        for size in (1, 2, 3):
+            for combo in itertools.combinations(sk, size):
+                out[size][" + ".join(combo)] += 1
+    return out
+
+
+def top10(counter):
+    return sorted(counter.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
 
 
 def main():
+    cat = get_catalog()
     hw3 = json.loads(config.HW3_RESULTS.read_text(encoding="utf-8"))
-    vac = hw3["vacancy_data"]
     hw3_counts = {1: hw3["singles"], 2: hw3["pairs"], 3: hw3["triples"]}
+    sample_ids = {v["id"].replace(".json", "") for v in hw3["vacancy_data"]}
 
-    rows = get_catalog().load_table(config.GOLD).scan().to_arrow().to_pylist()
-    ours = {s: {r["stack"]: r for r in rows if r["stack_size"] == s} for s in (1, 2, 3)}
+    silver = cat.load_table(config.SILVER).scan(
+        selected_fields=("vacancy_id", "skills", "salary_from", "salary_to", "salary_net_rub")).to_arrow().to_pylist()
+    gold = cat.load_table(config.GOLD).scan().to_arrow().to_pylist()
+    ours = {s: {r["stack"]: r for r in gold if r["stack_size"] == s} for s in (1, 2, 3)}
 
-    print("вакансий в ДЗ 3:", len(vac), "| с зарплатой (ДЗ 3):", sum(1 for v in vac if v["salary"] is not None))
-    names = {1: "ОДИНОЧНЫЕ НАВЫКИ", 2: "ПАРЫ", 3: "ТРОЙКИ"}
-
+    print("=== ЧАСТЬ A. ПРОВЕРКА ЛОГИКИ: silver, ограниченный выборкой ДЗ 3 ===")
+    sub = [r for r in silver if r["vacancy_id"] in sample_ids]
+    print("вакансий в ДЗ 3:", len(hw3["vacancy_data"]), "| из них с зарплатой:", sum(1 for v in hw3["vacancy_data"] if v["salary"] is not None))
+    print("вакансий silver из выборки ДЗ 3:", len(sub), "| с зарплатой:", sum(1 for r in sub if r["salary_net_rub"] is not None))
+    cs = count_stacks(sub)
     for s in (1, 2, 3):
-        h, o = hw3_counts[s], ours[s]
-        print(f"\n===== {names[s]} =====")
-        print("уникальных в ДЗ 3:", len(h), "| в gold:", len(o))
-        h_top = sorted(h.items(), key=lambda kv: (-kv[1], kv[0]))[:10]
-        o_top = sorted(o.values(), key=lambda r: (-r["vacancies"], r["stack"]))[:10]
-        print(f"{'#':<3}{'ДЗ 3':<55}{'gold':<55}совпало")
+        h = hw3_counts[s]
+        c = cs[s]
+        only_h = set(h) - set(c)
+        only_c = set(c) - set(h)
+        diff = [k for k in h if k in c and h[k] != c[k]]
+        same_top = [(k, v) for k, v in top10(Counter(h))] == top10(c)
+        print(f"{NAMES[s]}: уникальных ДЗ 3 = {len(h)}, silver(выборка) = {len(c)} | только в ДЗ 3: {len(only_h)}, только в silver: {len(only_c)}, разные счётчики: {len(diff)} | топ-10 совпадает: {'да' if same_top else 'НЕТ'}")
+
+    print("\n=== ЧАСТЬ B. ПОЛНЫЙ НАБОР (gold) И ДЗ 3: ТОП-10 ===")
+    print("вакансий в silver (весь набор):", len(silver), "| с зарплатой:", sum(1 for r in silver if r["salary_net_rub"] is not None))
+    for s in (1, 2, 3):
+        print(f"\n--- {NAMES[s]}: уникальных в gold {len(ours[s])}, в ДЗ 3 {len(hw3_counts[s])} ---")
+        o_top = sorted(ours[s].values(), key=lambda r: (-r["vacancies"], r["stack"]))[:10]
+        h_top = top10(Counter(hw3_counts[s]))
+        print(f"{'#':<3}{'gold (весь набор)':<62}{'ДЗ 3 (выборка 1000)':<55}")
         for i in range(10):
-            hk, hc = h_top[i] if i < len(h_top) else ("-", "")
-            ok_, oc = (o_top[i]["stack"], o_top[i]["vacancies"]) if i < len(o_top) else ("-", "")
-            print(f"{i + 1:<3}{(hk + ' : ' + str(hc))[:53]:<55}{(ok_ + ' : ' + str(oc))[:53]:<55}{'да' if (hk, hc) == (ok_, oc) else 'НЕТ'}")
+            g = f"{o_top[i]['stack']} : {o_top[i]['vacancies']}" if i < len(o_top) else "-"
+            h = f"{h_top[i][0]} : {h_top[i][1]}" if i < len(h_top) else "-"
+            print(f"{i + 1:<3}{g[:60]:<62}{h[:53]:<55}")
 
-        only_h = sorted(set(h) - set(o))
-        only_o = sorted(set(o) - set(h))
-        diff = sorted(k for k in h if k in o and h[k] != o[k]["vacancies"])
-        self_pairs = [k for k in only_h if len(set(k.split(" + "))) < len(k.split(" + "))]
-        print("только в ДЗ 3:", len(only_h), "| только в gold:", len(only_o), "| разные счётчики:", len(diff))
-        print("из 'только в ДЗ 3' стеков с повтором одного навыка:", len(self_pairs), self_pairs[:5])
-        print("примеры только в ДЗ 3:", only_h[:5])
-        print("примеры только в gold:", only_o[:5])
-        print("примеры разных счётчиков:", [(k, h[k], o[k]["vacancies"]) for k in diff[:5]])
-
-    print("\n===== МЕДИАНЫ топ-10 (ДЗ 3 считалась без порога и без пересчёта на руки) =====")
+    print("\n=== ЧАСТЬ C. МЕДИАНЫ топ-10 gold: gold (на руки, порог) и метод ДЗ 3 на тех же данных ===")
     for s in (1, 2, 3):
-        print(f"--- {names[s]} ---")
+        print(f"--- {NAMES[s]} ---")
         o_top = sorted(ours[s].values(), key=lambda r: (-r["vacancies"], r["stack"]))[:10]
         for r in o_top:
-            m3, n3 = hw3_median(vac, r["stack"].split(" + "))
-            print(f"{r['stack'][:60]:<62} ДЗ 3: {m3} (n={n3}) | gold: {r['median_salary']} (n={r['vacancies_with_salary']})")
+            parts = set(r["stack"].split(" + "))
+            vals = [hw3_salary(x["salary_from"], x["salary_to"]) for x in silver if parts <= set(x["skills"] or [])]
+            vals = [v for v in vals if v is not None]
+            m3 = round(statistics.median(vals)) if vals else None
+            print(f"{r['stack'][:58]:<60} gold: {r['median_salary']} (n={r['vacancies_with_salary']}) | метод ДЗ 3: {m3} (n={len(vals)})")
 
 
 if __name__ == "__main__":

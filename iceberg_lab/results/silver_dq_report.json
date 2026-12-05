@@ -1,8 +1,8 @@
 {
-  "bronze_rows": 1000,
-  "segment_rows": 43,
-  "silver_rows": 43,
-  "silver_with_salary": 11,
+  "bronze_rows": 10000,
+  "segment_rows": 451,
+  "silver_rows": 451,
+  "silver_with_salary": 106,
   "checks": [
     {
       "check": "required_fields",
@@ -37,7 +37,7 @@
     {
       "check": "salary_currency_rub",
       "why": "зарплата учитывается только в рублях (RUR/RUB): курсов валют в данных нет",
-      "found": 0,
+      "found": 3,
       "action": "salary_net_rub = NULL, вакансия остаётся"
     },
     {
@@ -49,7 +49,7 @@
     {
       "check": "has_skills",
       "why": "вакансии без навыков не попадают в витрину стеков",
-      "found": 10,
+      "found": 144,
       "action": "остаются в silver, в gold не участвуют"
     }
   ]

@@ -58,7 +58,8 @@ def to_typed(df):
     is_rub = cur.isin(*config.RUB_CURRENCIES)
     net = F.when(is_rub & mid.isNotNull(), F.when(gross == F.lit(True), mid * config.NET_FACTOR).otherwise(mid))
 
-    ts = F.expr("timestamp_millis(cast(published_at as bigint))")
+    pub = F.trim(F.col("published_at"))
+    ts = F.when(pub.rlike("^[0-9]+$"), F.expr("timestamp_millis(cast(published_at as bigint))")).otherwise(F.to_timestamp(pub))
 
     parsed = F.from_json(F.coalesce(F.col("key_skills"), F.lit("[]")), T.ArrayType(T.StringType()))
     raw_skills = F.coalesce(parsed, F.array().cast("array<string>"))
