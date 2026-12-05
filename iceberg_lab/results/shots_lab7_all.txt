@@ -1,0 +1,200 @@
+﻿
+
+
+########## SHOT 1: containers and topics ##########
+CONTAINER ID   IMAGE                  COMMAND                  CREATED          STATUS          PORTS                                                             NAMES
+07949e018487   iceberg-lab            "python -u decision_…"   23 minutes ago   Up 21 minutes                                                                     decision-svc
+7cfd88776a0c   iceberg-lab            "python -u sink.py"      23 minutes ago   Up 8 minutes                                                                      sink-svc
+7defc9dc8651   apache/kafka:3.9.0     "/__cacert_entrypoin…"   25 minutes ago   Up 25 minutes   9092/tcp                                                          kafka
+2081007731b5   rustfs/rustfs:latest   "/entrypoint.sh serv…"   20 hours ago     Up 20 hours     0.0.0.0:9000-9001->9000-9001/tcp, [::]:9000-9001->9000-9001/tcp   rustfs-lakehouse
+
+Topic: answers	TopicId: umLlicJsQPC1EsGdYma-VQ	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+	Topic: answers	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: vacancies	TopicId: dwtW3qYfS_aSG5LmxeDU8g	PartitionCount: 1	ReplicationFactor: 1	Configs: 
+	Topic: vacancies	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+Topic: __consumer_offsets	TopicId: 5zY0gjGQQqOV88CYh35www	PartitionCount: 50	ReplicationFactor: 1	Configs: compression.type=producer,cleanup.policy=compact,segment.bytes=104857600
+	Topic: __consumer_offsets	Partition: 0	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 1	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 2	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 3	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 4	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 5	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 6	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 7	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 8	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 9	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 10	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 11	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 12	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 13	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 14	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 15	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 16	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 17	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 18	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 19	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 20	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 21	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 22	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 23	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 24	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 25	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 26	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 27	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 28	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 29	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 30	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 31	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 32	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 33	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 34	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 35	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 36	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 37	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 38	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 39	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 40	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 41	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 42	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 43	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 44	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 45	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 46	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 47	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 48	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+	Topic: __consumer_offsets	Partition: 49	Leader: 1	Replicas: 1	Isr: 1	Elr: 	LastKnownElr: 
+
+
+
+########## SHOT 2: prepare_batch.py ##########
+вакансий в silver: 451
+после дедупликации по description: 418 | удалено дублей: 33
+отобрано в батч: 150 | файл: /work/results/batch_vacancies.jsonl
+самая новая: 2024-09-10 21:00:00 107146412 | самая старая: 2024-08-25 21:00:00 106324193
+
+
+
+########## SHOT 3: start of services (service logs) ##########
+2026-12-05T16:38:33 [decision_service] старт: группа=decision-service, модель=regex-rules-v1, пауза=1.5 c на вакансию
+2026-12-05T16:38:36 [decision_service] ASSIGN topic=vacancies partition=0: нет сохранённого offset, чтение с начала топика
+
+2026-12-05T16:38:36 [sink] таблица stream.vacancy_answers: уже записано 0 ответов
+
+
+
+########## SHOT 4: producer ##########
+2026-12-05T16:39:29 [producer] отправлено в топик vacancies: 150 из 150; offsets 0..149
+
+
+
+########## SHOT 5: lag.log (start of the run) ##########
+[2026-12-05 19:39:11] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          -               0               -               rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:11] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          -               0               -               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:39:25] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          -               0               -               rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:25] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          -               0               -               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:39:40] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          8               150             142             rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:40] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          1               10              9               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:39:55] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          17              150             133             rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:55] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          9               17              8               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:40:10] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          17              150             133             rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:40:10] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          17              17              0               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:40:25] group decision-service
+System.Management.Automation.RemoteException
+Warning: Consumer group 'decision-service' is rebalancing.
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+decision-service vacancies       0          17              150             133             -               -               -
+[2026-12-05 19:40:25] group iceberg-sink
+
+
+
+
+########## SHOT 6: consumer groups after the run (lag 0) ##########
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          150             150             0               rdkafka-6feee253-6467-4bb0-a53e-33e070fd5bbd /172.22.0.3     rdkafka
+
+
+
+########## SHOT 7: kill at 16:39:56 and restart at 16:40:22 (decision_service.log) ##########
+
+2026-12-05T16:38:36 [decision_service] ASSIGN topic=vacancies partition=0: нет сохранённого offset, чтение с начала топика
+2026-12-05T16:39:52 [decision_service] #15 offset=14 vacancy_id=99976603 grade=lead work_format=гибрид
+2026-12-05T16:39:53 [decision_service] #16 offset=15 vacancy_id=106926722 grade=unknown work_format=удалённо
+2026-12-05T16:39:55 [decision_service] #17 offset=16 vacancy_id=106072315 grade=unknown work_format=офис
+2026-12-05T16:40:40 [decision_service] ASSIGN topic=vacancies partition=0: продолжаю с offset 17
+2026-12-05T16:40:41 [decision_service] #1 offset=17 vacancy_id=106061293 grade=junior work_format=не указано
+2026-12-05T16:40:43 [decision_service] #2 offset=18 vacancy_id=106925585 grade=unknown work_format=гибрид
+2026-12-05T16:40:45 [decision_service] #3 offset=19 vacancy_id=106922083 grade=unknown work_format=удалённо
+
+
+
+
+
+########## SHOT 8a: sink crash (traceback, end) ##########
+  File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status
+OSError: When initiating multiple part upload for key 'warehouse/stream/vacancy_answers/data/00000-0-3419e099-09ba-4fe4-8b60-359d9cdafb71.parquet' in bucket 'lakehouse': AWS 
+Error NETWORK_CONNECTION during CreateMultipartUpload operation: curlCode: 28, Timeout was reached; Details: Operation too slow. Less than 1 bytes/sec transferred the last 3 
+seconds
+
+
+
+########## SHOT 8b: sink restart (sink.log) ##########
+2026-12-05T16:44:05 [sink] записано в Iceberg 9 строк (всего за запуск 139, пропущено дублей 0); в таблице 139
+2026-12-05T16:44:26 [sink] записано в Iceberg 10 строк (всего за запуск 149, пропущено дублей 0); в таблице 149
+2026-12-05T16:52:53 [sink] таблица stream.vacancy_answers: уже записано 149 ответов
+2026-12-05T16:53:05 [sink] записано в Iceberg 1 строк (всего за запуск 1, пропущено дублей 0); в таблице 150
+
+
+
+########## SHOT 9: check_integrity.py ##########
+отправлено в топик vacancies: 150
+строк в таблице stream.vacancy_answers: 150 | уникальных vacancy_id: 150
+дублей по vacancy_id: 0 []
+потеряно (отправлено, но нет в таблице): [] | всего: 0
+лишних (есть в таблице, не отправлялись): 0
+недопустимых значений grade: 0 | work_format: 0
+распределение grade: {'unknown': 85, 'junior': 11, 'senior': 9, 'lead': 25, 'middle': 20}
+распределение work_format: {'не указано': 41, 'удалённо': 25, 'гибрид': 59, 'офис': 25}
+файл ответов выгружен: /work/results/answers.csv
+
+первый ответ: 2026-12-05 16:39:31 | последний: 2026-12-05 16:44:03 | всего минут: 4.5
+средняя скорость по активному времени (паузы >30 с исключены): 39.6 вакансий/мин
+средняя скорость по всему интервалу: 32.9 вакансий/мин
+простои (>30 с): [('2026-12-05T16:39:55', '2026-12-05T16:40:41', 46.0)]
+ответов по минутам: {'16:39': 17, '16:40': 12, '16:41': 40, '16:42': 39, '16:43': 39, '16:44': 3}
+
