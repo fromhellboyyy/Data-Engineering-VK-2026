@@ -1,0 +1,4 @@
+data/
+catalog/
+rustfs_data/
+__pycache__/
