@@ -1,0 +1,413 @@
+
+
+########## make csv ##########
+JSON-файлов найдено: 10000, строк в CSV: 10000
+CSV: /work/data/vacancies.csv
+
+########## wipe bucket ##########
+Удалено объектов: 32
+
+########## bronze ##########
+Таблица: bronze.vacancies
+Колонки и типы: [('vacancy_id', 'string'), ('name', 'string'), ('area_name', 'string'), ('employer_id', 'string'), ('published_at', 'string'), ('salary_from', 'string'), ('salary_to', 'string'), ('salary_gross', 'string'), ('salary_currency', 'string'), ('experience', 'string'), ('employment', 'string'), ('schedule', 'string'), ('professional_roles', 'string'), ('key_skills', 'string'), ('description', 'string'), ('_source_file', 'string')]
+Строк в bronze: 10000
+Формат файлов: parquet
+data file: s3://lakehouse/warehouse/bronze/vacancies/data/00000-0-1aee7b61-e990-4252-b87f-606dd3d27c24.parquet | FileFormat.PARQUET | 10000 строк
+Снапшот: 9060854602298560873
+
+########## silver ##########
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 10:34:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                        (0 + 22) / 22][Stage 0:==>                                                      (1 + 21) / 22][Stage 0:=======>                                                 (3 + 19) / 22][Stage 0:==========>                                              (4 + 18) / 22][Stage 0:==============================>                         (12 + 10) / 22][Stage 0:====================================>                    (14 + 8) / 22][Stage 0:=========================================>               (16 + 6) / 22][Stage 0:============================================>            (17 + 5) / 22][Stage 0:===================================================>     (20 + 2) / 22][Stage 0:======================================================>  (21 + 1) / 22][Stage 2:>                                                          (0 + 1) / 1]                                                                                [Stage 3:>                                                        (0 + 12) / 22][Stage 3:>                                                        (0 + 22) / 22][Stage 3:=======>                                                 (3 + 19) / 22]                                                                                [Stage 6:>                                                        (0 + 22) / 22][Stage 7:>                                                         (0 + 2) / 22][Stage 7:>                                                         (0 + 8) / 22][Stage 7:>                                                         (0 + 9) / 22][Stage 7:>                                                        (0 + 10) / 22][Stage 7:>                                                        (0 + 11) / 22][Stage 7:>                                                        (0 + 13) / 22][Stage 7:>                                                        (0 + 14) / 22][Stage 7:>                                                        (0 + 16) / 22][Stage 7:>                                                        (0 + 17) / 22][Stage 7:>                                                        (0 + 18) / 22][Stage 7:>                                                        (0 + 19) / 22][Stage 7:>                                                        (0 + 20) / 22][Stage 7:>                                                        (0 + 22) / 22][Stage 7:============>                                            (5 + 17) / 22][Stage 7:==================>                                      (7 + 15) / 22][Stage 7:============================>                           (11 + 11) / 22]                                                                                [Stage 10:>                                                       (0 + 22) / 22][Stage 10:==>                                                     (1 + 21) / 22][Stage 10:========================================================(22 + 0) / 22]                                                                                === SILVER ===
+строк в bronze: 10000
+после отбора сегмента C#/.NET: 451
+строк в silver: 451 | с зарплатой: 106
+
+=== ПРОВЕРКИ КАЧЕСТВА ===
+required_fields        найдено:     0 | строки удаляются
+publish_date_range     найдено:     0 | строки удаляются
+unique_vacancy_id      найдено:     0 | остаётся запись с самой поздней датой публикации
+salary_range           найдено:     0 | salary_net_rub = NULL, вакансия остаётся
+salary_from_le_to      найдено:     0 | salary_net_rub = NULL, вакансия остаётся
+salary_currency_rub    найдено:     3 | salary_net_rub = NULL, вакансия остаётся
+skills_parsing         найдено:     0 | только информирование (ожидается 0)
+has_skills             найдено:   144 | остаются в silver, в gold не участвуют
+
+Партиции (вакансий по месяцу публикации):
++-------------+-----+
+|publish_month|count|
++-------------+-----+
+|2023-12      |50   |
+|2024-01      |54   |
+|2024-02      |79   |
+|2024-03      |53   |
+|2024-04      |1    |
+|2024-05      |4    |
+|2024-07      |9    |
+|2024-08      |131  |
+|2024-09      |70   |
++-------------+-----+
+
++----------+-------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|vacancy_id|publish_month|salary_net_rub|skills                                                                                                                                                                                                                                                    |
++----------+-------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|101410326 |2024-08      |NULL          |[SQL, QlikView, Java, Python, .NET, C++]                                                                                                                                                                                                                  |
+|103379621 |2024-07      |NULL          |[Entity Framework, PostgreSQL, SQL, .NET Framework, C#]                                                                                                                                                                                                   |
+|104619639 |2024-08      |NULL          |[.NET Core, C#, ASP.NET, ASP.NET Core, SQL, Entity Framework]                                                                                                                                                                                             |
+|106306267 |2024-08      |NULL          |[Работа с базами данных, 1С программирование, Обновление конфигурации 1С, Бухгалтерский учет, 1С: Бухгалтерия, 1С: Предприятие 8, 1С: Документооборот, 1С:ERP, 1С: Предприятие, Проведение тестирований, Работа с большим объемом информации, Базы данных]|
+|106324192 |2024-08      |139200.0      |[React, HTML, CSS3, Redux, VueJS, Node.js, Bootstrap, REST API, UI, UIKit, .NET Core, C#]                                                                                                                                                                 |
++----------+-------------+--------------+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+only showing top 5 rows
+
+partition spec: [
+  1000: publish_month: identity(6)
+]
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-08/00000-0-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-07/00000-1-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-09/00000-2-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2023-12/00000-3-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-03/00000-4-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-01/00000-5-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-02/00000-6-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-05/00000-7-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+data file: s3://lakehouse/warehouse/silver/vacancies_csharp/data/publish_month=2024-04/00000-8-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+
+########## gold v1 hw3 (min 30) ##########
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 10:37:39 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                        (0 + 22) / 22][Stage 0:>                (0 + 22) / 22][Stage 1:>                 (0 + 0) / 22][Stage 0:=>               (2 + 20) / 22][Stage 1:>                 (0 + 6) / 22]                                                                                === GOLD | порог медианы: 30 вакансий с зарплатой ===
+строк в витрине: 39311 | из них с медианой: 1
+по размеру стека:
++----------+-----+
+|stack_size|count|
++----------+-----+
+|         1|  595|
+|         2| 6431|
+|         3|32285|
++----------+-----+
+
+
+--- топ-10: одиночные навыки ---
++--------------+---------+---------------------+-------------+
+|stack         |vacancies|vacancies_with_salary|median_salary|
++--------------+---------+---------------------+-------------+
+|C#            |144      |41                   |115657.8     |
+|SQL           |92       |23                   |NULL         |
+|PostgreSQL    |77       |14                   |NULL         |
+|Git           |58       |17                   |NULL         |
+|.NET Framework|47       |18                   |NULL         |
+|ASP.NET       |43       |12                   |NULL         |
+|Python        |41       |5                    |NULL         |
+|MS SQL        |38       |14                   |NULL         |
+|JavaScript    |37       |10                   |NULL         |
+|.NET Core     |31       |5                    |NULL         |
++--------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+
+--- топ-10: пары ---
++---------------------+---------+---------------------+-------------+
+|stack                |vacancies|vacancies_with_salary|median_salary|
++---------------------+---------+---------------------+-------------+
+|C# + SQL             |47       |10                   |NULL         |
+|C# + PostgreSQL      |43       |11                   |NULL         |
+|.NET Framework + C#  |33       |12                   |NULL         |
+|C# + Git             |31       |9                    |NULL         |
+|PostgreSQL + SQL     |25       |5                    |NULL         |
+|.NET Core + C#       |23       |4                    |NULL         |
+|ASP.NET + C#         |23       |7                    |NULL         |
+|C# + MS SQL          |21       |9                    |NULL         |
+|C# + Entity Framework|19       |3                    |NULL         |
+|C# + JavaScript      |19       |3                    |NULL         |
++---------------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+
+--- топ-10: тройки ---
++--------------------------------+---------+---------------------+-------------+
+|stack                           |vacancies|vacancies_with_salary|median_salary|
++--------------------------------+---------+---------------------+-------------+
+|C# + PostgreSQL + SQL           |17       |4                    |NULL         |
+|C# + Git + PostgreSQL           |13       |4                    |NULL         |
+|.NET Framework + C# + SQL       |12       |3                    |NULL         |
+|C# + Git + SQL                  |11       |5                    |NULL         |
+|.NET Framework + C# + PostgreSQL|10       |4                    |NULL         |
+|ASP.NET + C# + Git              |10       |3                    |NULL         |
+|ASP.NET + C# + PostgreSQL       |10       |4                    |NULL         |
+|C# + Entity Framework + Git     |10       |2                    |NULL         |
+|C# + MS SQL + SQL               |10       |4                    |NULL         |
+|ASP.NET + C# + SQL              |9        |4                    |NULL         |
++--------------------------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+current snapshot: 7244885909058592374 | refs: ['main', 'hw3']
+
+########## compare hw3 ##########
+=== ЧАСТЬ A. ПРОВЕРКА ЛОГИКИ: silver, ограниченный выборкой ДЗ 3 ===
+вакансий в ДЗ 3: 43 | из них с зарплатой: 11
+вакансий silver из выборки ДЗ 3: 43 | с зарплатой: 11
+ОДИНОЧНЫЕ НАВЫКИ: уникальных ДЗ 3 = 127, silver(выборка) = 127 | только в ДЗ 3: 0, только в silver: 0, разные счётчики: 0 | топ-10 совпадает: да
+ПАРЫ: уникальных ДЗ 3 = 1018, silver(выборка) = 1018 | только в ДЗ 3: 0, только в silver: 0, разные счётчики: 0 | топ-10 совпадает: да
+ТРОЙКИ: уникальных ДЗ 3 = 5557, silver(выборка) = 5557 | только в ДЗ 3: 0, только в silver: 0, разные счётчики: 0 | топ-10 совпадает: да
+
+=== ЧАСТЬ B. ПОЛНЫЙ НАБОР (gold) И ДЗ 3: ТОП-10 ===
+вакансий в silver (весь набор): 451 | с зарплатой: 106
+
+--- ОДИНОЧНЫЕ НАВЫКИ: уникальных в gold 595, в ДЗ 3 127 ---
+#  gold (весь набор)                                             ДЗ 3 (выборка 1000)                                    
+1  C# : 144                                                      C# : 10                                                
+2  SQL : 92                                                      ASP.NET : 9                                            
+3  PostgreSQL : 77                                               SQL : 9                                                
+4  Git : 58                                                      .NET Framework : 8                                     
+5  .NET Framework : 47                                           PostgreSQL : 8                                         
+6  ASP.NET : 43                                                  RabbitMQ : 7                                           
+7  Python : 41                                                   MS SQL : 6                                             
+8  MS SQL : 38                                                   С# : 6                                                 
+9  JavaScript : 37                                               1С программирование : 4                                
+10 .NET Core : 31                                                Docker : 4                                             
+
+--- ПАРЫ: уникальных в gold 6431, в ДЗ 3 1018 ---
+#  gold (весь набор)                                             ДЗ 3 (выборка 1000)                                    
+1  C# + SQL : 47                                                 ASP.NET + С# : 5                                       
+2  C# + PostgreSQL : 43                                          .NET Framework + ASP.NET : 4                           
+3  .NET Framework + C# : 33                                      .NET Framework + PostgreSQL : 4                        
+4  C# + Git : 31                                                 ASP.NET + MS SQL : 4                                   
+5  PostgreSQL + SQL : 25                                         ASP.NET + RabbitMQ : 4                                 
+6  .NET Core + C# : 23                                           PostgreSQL + RabbitMQ : 4                              
+7  ASP.NET + C# : 23                                             .NET Framework + Entity Framework : 3                  
+8  C# + MS SQL : 21                                              .NET Framework + RabbitMQ : 3                          
+9  C# + Entity Framework : 19                                    ASP.NET + PostgreSQL : 3                               
+10 C# + JavaScript : 19                                          C# + PostgreSQL : 3                                    
+
+--- ТРОЙКИ: уникальных в gold 32285, в ДЗ 3 5557 ---
+#  gold (весь набор)                                             ДЗ 3 (выборка 1000)                                    
+1  C# + PostgreSQL + SQL : 17                                    .NET Framework + ASP.NET + RabbitMQ : 3                
+2  C# + Git + PostgreSQL : 13                                    .NET Framework + ASP.NET + Entity Framework : 2        
+3  .NET Framework + C# + SQL : 12                                .NET Framework + ASP.NET + Linux : 2                   
+4  C# + Git + SQL : 11                                           .NET Framework + ASP.NET + MS SQL : 2                  
+5  .NET Framework + C# + PostgreSQL : 10                         .NET Framework + ASP.NET + PostgreSQL : 2              
+6  ASP.NET + C# + Git : 10                                       .NET Framework + ASP.NET + Базы данных : 2             
+7  ASP.NET + C# + PostgreSQL : 10                                .NET Framework + Entity Framework + MS SQL : 2         
+8  C# + Entity Framework + Git : 10                              .NET Framework + Linux + PostgreSQL : 2                
+9  C# + MS SQL + SQL : 10                                        .NET Framework + Linux + RabbitMQ : 2                  
+10 ASP.NET + C# + SQL : 9                                        .NET Framework + Linux + Базы данных : 2               
+
+=== ЧАСТЬ C. МЕДИАНЫ топ-10 gold: gold (на руки, порог) и метод ДЗ 3 на тех же данных ===
+--- ОДИНОЧНЫЕ НАВЫКИ ---
+C#                                                           gold: 115657.8 (n=41) | метод ДЗ 3: 100000 (n=42)
+SQL                                                          gold: None (n=23) | метод ДЗ 3: 105000 (n=23)
+PostgreSQL                                                   gold: None (n=14) | метод ДЗ 3: 140000 (n=14)
+Git                                                          gold: None (n=17) | метод ДЗ 3: 125000 (n=17)
+.NET Framework                                               gold: None (n=18) | метод ДЗ 3: 110000 (n=19)
+ASP.NET                                                      gold: None (n=12) | метод ДЗ 3: 100000 (n=14)
+Python                                                       gold: None (n=5) | метод ДЗ 3: 125000 (n=5)
+MS SQL                                                       gold: None (n=14) | метод ДЗ 3: 110000 (n=14)
+JavaScript                                                   gold: None (n=10) | метод ДЗ 3: 132940 (n=11)
+.NET Core                                                    gold: None (n=5) | метод ДЗ 3: 160000 (n=5)
+--- ПАРЫ ---
+C# + SQL                                                     gold: None (n=10) | метод ДЗ 3: 105000 (n=10)
+C# + PostgreSQL                                              gold: None (n=11) | метод ДЗ 3: 150000 (n=11)
+.NET Framework + C#                                          gold: None (n=12) | метод ДЗ 3: 105000 (n=12)
+C# + Git                                                     gold: None (n=9) | метод ДЗ 3: 210000 (n=9)
+PostgreSQL + SQL                                             gold: None (n=5) | метод ДЗ 3: 110000 (n=5)
+.NET Core + C#                                               gold: None (n=4) | метод ДЗ 3: 160000 (n=4)
+ASP.NET + C#                                                 gold: None (n=7) | метод ДЗ 3: 82500 (n=8)
+C# + MS SQL                                                  gold: None (n=9) | метод ДЗ 3: 100440 (n=9)
+C# + Entity Framework                                        gold: None (n=3) | метод ДЗ 3: 160000 (n=3)
+C# + JavaScript                                              gold: None (n=3) | метод ДЗ 3: 91470 (n=4)
+--- ТРОЙКИ ---
+C# + PostgreSQL + SQL                                        gold: None (n=4) | метод ДЗ 3: 120000 (n=4)
+C# + Git + PostgreSQL                                        gold: None (n=4) | метод ДЗ 3: 225000 (n=4)
+.NET Framework + C# + SQL                                    gold: None (n=3) | метод ДЗ 3: 110000 (n=3)
+C# + Git + SQL                                               gold: None (n=5) | метод ДЗ 3: 100000 (n=5)
+.NET Framework + C# + PostgreSQL                             gold: None (n=4) | метод ДЗ 3: 180000 (n=4)
+ASP.NET + C# + Git                                           gold: None (n=3) | метод ДЗ 3: 90000 (n=3)
+ASP.NET + C# + PostgreSQL                                    gold: None (n=4) | метод ДЗ 3: 120000 (n=4)
+C# + Entity Framework + Git                                  gold: None (n=2) | метод ДЗ 3: 180000 (n=2)
+C# + MS SQL + SQL                                            gold: None (n=4) | метод ДЗ 3: 92500 (n=4)
+ASP.NET + C# + SQL                                           gold: None (n=4) | метод ДЗ 3: 120000 (n=4)
+
+########## gold v2 (min 10) ##########
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 10:38:12 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                (0 + 22) / 22][Stage 1:>                 (0 + 0) / 22][Stage 1:>                                                        (0 + 22) / 22]                                                                                [Stage 7:======================================================>  (23 + 1) / 24]                                                                                === GOLD | порог медианы: 10 вакансий с зарплатой ===
+строк в витрине: 39311 | из них с медианой: 12
+по размеру стека:
++----------+-----+
+|stack_size|count|
++----------+-----+
+|         1|  595|
+|         2| 6431|
+|         3|32285|
++----------+-----+
+
+
+--- топ-10: одиночные навыки ---
++--------------+---------+---------------------+-------------+
+|stack         |vacancies|vacancies_with_salary|median_salary|
++--------------+---------+---------------------+-------------+
+|C#            |144      |41                   |115657.8     |
+|SQL           |92       |23                   |100000.0     |
+|PostgreSQL    |77       |14                   |166125.0     |
+|Git           |58       |17                   |180000.0     |
+|.NET Framework|47       |18                   |191350.0     |
+|ASP.NET       |43       |12                   |155250.0     |
+|Python        |41       |5                    |NULL         |
+|MS SQL        |38       |14                   |105000.0     |
+|JavaScript    |37       |10                   |156350.0     |
+|.NET Core     |31       |5                    |NULL         |
++--------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+
+--- топ-10: пары ---
++---------------------+---------+---------------------+-------------+
+|stack                |vacancies|vacancies_with_salary|median_salary|
++---------------------+---------+---------------------+-------------+
+|C# + SQL             |47       |10                   |107828.9     |
+|C# + PostgreSQL      |43       |11                   |180000.0     |
+|.NET Framework + C#  |33       |12                   |200000.0     |
+|C# + Git             |31       |9                    |NULL         |
+|PostgreSQL + SQL     |25       |5                    |NULL         |
+|.NET Core + C#       |23       |4                    |NULL         |
+|ASP.NET + C#         |23       |7                    |NULL         |
+|C# + MS SQL          |21       |9                    |NULL         |
+|C# + Entity Framework|19       |3                    |NULL         |
+|C# + JavaScript      |19       |3                    |NULL         |
++---------------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+
+--- топ-10: тройки ---
++--------------------------------+---------+---------------------+-------------+
+|stack                           |vacancies|vacancies_with_salary|median_salary|
++--------------------------------+---------+---------------------+-------------+
+|C# + PostgreSQL + SQL           |17       |4                    |NULL         |
+|C# + Git + PostgreSQL           |13       |4                    |NULL         |
+|.NET Framework + C# + SQL       |12       |3                    |NULL         |
+|C# + Git + SQL                  |11       |5                    |NULL         |
+|.NET Framework + C# + PostgreSQL|10       |4                    |NULL         |
+|ASP.NET + C# + Git              |10       |3                    |NULL         |
+|ASP.NET + C# + PostgreSQL       |10       |4                    |NULL         |
+|C# + Entity Framework + Git     |10       |2                    |NULL         |
+|C# + MS SQL + SQL               |10       |4                    |NULL         |
+|ASP.NET + C# + SQL              |9        |4                    |NULL         |
++--------------------------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+current snapshot: 7807250728070154857 | refs: ['main', 'hw3']
+
+########## snapshots hw3 vs v2 ##########
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/12/05 10:38:52 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[Stage 0:>                                                        (0 + 22) / 22][Stage 0:===============>                                         (6 + 16) / 22]                                                                                === ИСТОРИЯ СНАПШОТОВ gold.skill_stacks ===
+2026-12-05 10:37:58.654000 | snapshot_id: 7244885909058592374 | parent: None | op: append
+    summary: [('added-files-size', '417100'), ('added-data-files', '1'), ('added-records', '39311'), ('total-data-files', '1'), ('total-delete-files', '0'), ('total-records', '39311'), ('total-files-size', '417100'), ('total-position-deletes', '0'), ('total-equality-deletes', '0')]
+2026-12-05 10:38:29.340000 | snapshot_id: 8640094351168104853 | parent: 7244885909058592374 | op: delete
+    summary: [('removed-files-size', '417100'), ('deleted-data-files', '1'), ('deleted-records', '39311'), ('total-data-files', '0'), ('total-delete-files', '0'), ('total-records', '0'), ('total-files-size', '0'), ('total-position-deletes', '0'), ('total-equality-deletes', '0')]
+2026-12-05 10:38:39.692000 | snapshot_id: 7807250728070154857 | parent: 8640094351168104853 | op: append
+    summary: [('added-files-size', '417262'), ('added-data-files', '1'), ('added-records', '39311'), ('total-data-files', '1'), ('total-delete-files', '0'), ('total-records', '39311'), ('total-files-size', '417262'), ('total-position-deletes', '0'), ('total-equality-deletes', '0')]
+
+метки/ветки (refs):
+  main -> 7807250728070154857 branch
+  hw3 -> 7244885909058592374 tag
+
+history: [(7244885909058592374, 1796467078654), (8640094351168104853, 1796467109340), (7807250728070154857, 1796467119692)]
+
+метка 'hw3' -> snapshot 7244885909058592374; текущий -> snapshot 7807250728070154857
+
+строк: версия 'hw3' = 39311, новая = 39311
+с медианой: версия 'hw3' = 1, новая = 12
+порог в версии: 30 -> в новой: 10
+стеков, у которых изменилась медиана: 11
+
+появившиеся/изменившиеся медианы (по числу вакансий):
++----------+-------------------+---------+-----------+----------+----------+
+|stack_size|stack              |vacancies|with_salary|median_hw3|median_new|
++----------+-------------------+---------+-----------+----------+----------+
+|1         |SQL                |92       |23         |NULL      |100000.0  |
+|1         |PostgreSQL         |77       |14         |NULL      |166125.0  |
+|1         |Git                |58       |17         |NULL      |180000.0  |
+|1         |.NET Framework     |47       |18         |NULL      |191350.0  |
+|2         |C# + SQL           |47       |10         |NULL      |107828.9  |
+|1         |ASP.NET            |43       |12         |NULL      |155250.0  |
+|2         |C# + PostgreSQL    |43       |11         |NULL      |180000.0  |
+|1         |MS SQL             |38       |14         |NULL      |105000.0  |
+|1         |JavaScript         |37       |10         |NULL      |156350.0  |
+|2         |.NET Framework + C#|33       |12         |NULL      |200000.0  |
+|1         |WPF                |12       |10         |NULL      |57637.5   |
++----------+-------------------+---------+-----------+----------+----------+
+
+
+топ-10 пар: версия 'hw3' и новая
+версия: hw3
++---------------------+---------+---------------------+-------------+
+|stack                |vacancies|vacancies_with_salary|median_salary|
++---------------------+---------+---------------------+-------------+
+|C# + SQL             |47       |10                   |NULL         |
+|C# + PostgreSQL      |43       |11                   |NULL         |
+|.NET Framework + C#  |33       |12                   |NULL         |
+|C# + Git             |31       |9                    |NULL         |
+|PostgreSQL + SQL     |25       |5                    |NULL         |
+|.NET Core + C#       |23       |4                    |NULL         |
+|ASP.NET + C#         |23       |7                    |NULL         |
+|C# + MS SQL          |21       |9                    |NULL         |
+|C# + Entity Framework|19       |3                    |NULL         |
+|C# + JavaScript      |19       |3                    |NULL         |
++---------------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+версия: new
++---------------------+---------+---------------------+-------------+
+|stack                |vacancies|vacancies_with_salary|median_salary|
++---------------------+---------+---------------------+-------------+
+|C# + SQL             |47       |10                   |107828.9     |
+|C# + PostgreSQL      |43       |11                   |180000.0     |
+|.NET Framework + C#  |33       |12                   |200000.0     |
+|C# + Git             |31       |9                    |NULL         |
+|PostgreSQL + SQL     |25       |5                    |NULL         |
+|.NET Core + C#       |23       |4                    |NULL         |
+|ASP.NET + C#         |23       |7                    |NULL         |
+|C# + MS SQL          |21       |9                    |NULL         |
+|C# + Entity Framework|19       |3                    |NULL         |
+|C# + JavaScript      |19       |3                    |NULL         |
++---------------------+---------+---------------------+-------------+
+only showing top 10 rows
+
+
+########## s3 objects list ##########
+   8845470  2026-12-05 10:34:39  warehouse/bronze/vacancies/data/00000-0-1aee7b61-e990-4252-b87f-606dd3d27c24.parquet
+      1628  2026-12-05 10:34:36  warehouse/bronze/vacancies/metadata/00000-8779fee8-b711-40b9-8bea-2f70eb81f55b.metadata.json
+      2452  2026-12-05 10:34:46  warehouse/bronze/vacancies/metadata/00001-5df16dec-c5ad-43f1-9ead-25212a5cb4f6.metadata.json
+      5593  2026-12-05 10:34:40  warehouse/bronze/vacancies/metadata/1aee7b61-e990-4252-b87f-606dd3d27c24-m0.avro
+      1784  2026-12-05 10:34:42  warehouse/bronze/vacancies/metadata/snap-9060854602298560873-0-1aee7b61-e990-4252-b87f-606dd3d27c24.avro
+    417262  2026-12-05 10:38:32  warehouse/gold/skill_stacks/data/00000-0-5663ff35-6bf5-4445-bace-e91c4228bfad.parquet
+    417100  2026-12-05 10:37:51  warehouse/gold/skill_stacks/data/00000-0-6eac2a24-e4fe-43bb-8ea6-1b8eccc96e09.parquet
+      1001  2026-12-05 10:37:44  warehouse/gold/skill_stacks/metadata/00000-1556180e-1465-49f5-b2b5-7a38a5ca4347.metadata.json
+      1825  2026-12-05 10:38:01  warehouse/gold/skill_stacks/metadata/00001-1594dd52-7f93-4ea7-be1d-38258b746a6b.metadata.json
+      2038  2026-12-05 10:38:04  warehouse/gold/skill_stacks/metadata/00002-530c6d9b-eff4-44cc-b8e9-f61780489329.metadata.json
+      3413  2026-12-05 10:38:41  warehouse/gold/skill_stacks/metadata/00003-d4da9211-aec8-48be-a155-6e5fd2cf5dcc.metadata.json
+      4654  2026-12-05 10:38:36  warehouse/gold/skill_stacks/metadata/5663ff35-6bf5-4445-bace-e91c4228bfad-m0.avro
+      4652  2026-12-05 10:37:54  warehouse/gold/skill_stacks/metadata/6eac2a24-e4fe-43bb-8ea6-1b8eccc96e09-m0.avro
+      4655  2026-12-05 10:38:22  warehouse/gold/skill_stacks/metadata/6fdba91a-11e3-43f5-949a-0f4b2c897430-m0.avro
+      1785  2026-12-05 10:37:57  warehouse/gold/skill_stacks/metadata/snap-7244885909058592374-0-6eac2a24-e4fe-43bb-8ea6-1b8eccc96e09.avro
+      1800  2026-12-05 10:38:39  warehouse/gold/skill_stacks/metadata/snap-7807250728070154857-0-5663ff35-6bf5-4445-bace-e91c4228bfad.avro
+      1800  2026-12-05 10:38:27  warehouse/gold/skill_stacks/metadata/snap-8640094351168104853-0-6fdba91a-11e3-43f5-949a-0f4b2c897430.avro
+     10767  2026-12-05 10:36:35  warehouse/silver/vacancies_csharp/data/publish_month=2023-12/00000-3-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+     10999  2026-12-05 10:36:39  warehouse/silver/vacancies_csharp/data/publish_month=2024-01/00000-5-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+     11875  2026-12-05 10:36:36  warehouse/silver/vacancies_csharp/data/publish_month=2024-02/00000-6-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+     10199  2026-12-05 10:36:51  warehouse/silver/vacancies_csharp/data/publish_month=2024-03/00000-4-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+      6420  2026-12-05 10:36:51  warehouse/silver/vacancies_csharp/data/publish_month=2024-04/00000-8-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+      7173  2026-12-05 10:36:50  warehouse/silver/vacancies_csharp/data/publish_month=2024-05/00000-7-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+      7612  2026-12-05 10:36:37  warehouse/silver/vacancies_csharp/data/publish_month=2024-07/00000-1-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+     14529  2026-12-05 10:36:41  warehouse/silver/vacancies_csharp/data/publish_month=2024-08/00000-0-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+     12043  2026-12-05 10:36:38  warehouse/silver/vacancies_csharp/data/publish_month=2024-09/00000-2-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.parquet
+      1776  2026-12-05 10:36:28  warehouse/silver/vacancies_csharp/metadata/00000-936e9285-1cb8-488c-ac2d-0cde1e21be44.metadata.json
+      2631  2026-12-05 10:37:11  warehouse/silver/vacancies_csharp/metadata/00001-0e5083c2-9163-4a39-b70a-eaf00e42997a.metadata.json
+      9906  2026-12-05 10:37:04  warehouse/silver/vacancies_csharp/metadata/6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce-m0.avro
+      1805  2026-12-05 10:37:08  warehouse/silver/vacancies_csharp/metadata/snap-974222994204474802-0-6d2b5f0b-17c9-4d33-b4c3-daaa48a1ebce.avro
+Всего объектов: 30
