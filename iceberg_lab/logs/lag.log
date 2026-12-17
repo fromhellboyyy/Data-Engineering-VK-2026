@@ -1,0 +1,516 @@
+[2026-12-05 19:39:11] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          -               0               -               rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:11] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          -               0               -               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:39:25] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          -               0               -               rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:25] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          -               0               -               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:39:40] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          8               150             142             rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:40] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          1               10              9               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:39:55] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          17              150             133             rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:39:55] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          9               17              8               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:40:10] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          17              150             133             rdkafka-72d0c0f9-382c-4c5d-acec-8397260b7f0b /172.22.0.4     rdkafka
+[2026-12-05 19:40:10] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          17              17              0               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:40:25] group decision-service
+System.Management.Automation.RemoteException
+Warning: Consumer group 'decision-service' is rebalancing.
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+decision-service vacancies       0          17              150             133             -               -               -
+[2026-12-05 19:40:25] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          17              17              0               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:40:39] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          17              150             133             rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:40:39] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          17              19              2               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:40:54] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          27              150             123             rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:40:54] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          18              29              11              rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:41:09] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          37              150             113             rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:41:09] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          33              38              5               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:41:23] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          46              150             104             rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:41:23] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          41              48              7               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:41:38] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          56              150             94              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:41:38] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          49              58              9               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:41:53] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          66              150             84              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:41:53] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          57              67              10              rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:42:08] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          75              150             75              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:42:08] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          65              77              12              rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:42:22] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          85              150             65              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:42:22] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          81              87              6               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:42:37] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          95              150             55              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:42:37] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          89              96              7               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:42:52] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          104             150             46              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:42:52] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          97              106             9               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:43:06] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          114             150             36              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:43:06] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          106             115             9               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:43:21] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          123             150             27              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:43:21] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          114             125             11              rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:43:35] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          133             150             17              rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:43:35] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          122             135             13              rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:43:50] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          143             150             7               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:43:50] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          130             145             15              rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:44:08] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:44:08] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          139             150             11              rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:44:24] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:44:24] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:45:07] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:45:07] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:45:22] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:45:22] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:45:36] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:45:36] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               rdkafka-e60a8bbe-fd0e-4fc4-a1be-3b7fe176d39a /172.22.0.3     rdkafka
+[2026-12-05 19:45:50] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:45:50] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:46:05] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:46:05] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:46:19] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:46:19] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:46:34] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:46:34] group iceberg-sink
+
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:46:48] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:46:48] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:47:03] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:47:03] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:47:17] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:47:17] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:47:32] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:47:32] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:47:46] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:47:46] group iceberg-sink
+System.Management.Automation.RemoteException
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+Consumer group 'iceberg-sink' has no active members.
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:48:01] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:48:01] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:48:15] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:48:15] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:48:30] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:48:30] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:48:44] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:48:44] group iceberg-sink
+
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:48:59] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:48:59] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:49:13] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:49:13] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:49:28] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:49:28] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:49:42] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:49:42] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:49:57] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:49:57] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:50:12] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:50:12] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:50:26] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:50:26] group iceberg-sink
+
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:50:41] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:50:41] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:50:56] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:50:56] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:51:10] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:51:10] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:51:25] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:51:25] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:51:39] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:51:39] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:51:54] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:51:54] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:52:08] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:52:08] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:52:23] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:52:23] group iceberg-sink
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:52:38] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:52:38] group iceberg-sink
+
+System.Management.Automation.RemoteException
+Consumer group 'iceberg-sink' has no active members.
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               -               -               -
+[2026-12-05 19:52:52] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:52:52] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          149             150             1               rdkafka-6feee253-6467-4bb0-a53e-33e070fd5bbd /172.22.0.3     rdkafka
+[2026-12-05 19:53:07] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:53:07] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          150             150             0               rdkafka-6feee253-6467-4bb0-a53e-33e070fd5bbd /172.22.0.3     rdkafka
+[2026-12-05 19:53:21] group decision-service
+
+GROUP            TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+decision-service vacancies       0          150             150             0               rdkafka-b970221b-dc6d-4a87-9993-dd0fcb4b98f1 /172.22.0.4     rdkafka
+[2026-12-05 19:53:21] group iceberg-sink
+
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+iceberg-sink    answers         0          150             150             0               rdkafka-6feee253-6467-4bb0-a53e-33e070fd5bbd /172.22.0.3     rdkafka
