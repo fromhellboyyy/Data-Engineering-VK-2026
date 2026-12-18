@@ -1,0 +1,123 @@
+== Physical Plan ==
+* Project (22)
++- ObjectHashAggregate (21)
+   +- Exchange (20)
+      +- ObjectHashAggregate (19)
+         +- * Project (18)
+            +- * SortMergeJoin Inner (17)
+               :- * Project (11)
+               :  +- * SortMergeJoin Inner (10)
+               :     :- * Sort (7)
+               :     :  +- Exchange (6)
+               :     :     +- * Project (5)
+               :     :        +- * Generate (4)
+               :     :           +- Project (3)
+               :     :              +- Filter (2)
+               :     :                 +- * Scan ExistingRDD (1)
+               :     +- * Sort (9)
+               :        +- ReusedExchange (8)
+               +- * Sort (16)
+                  +- Exchange (15)
+                     +- * Project (14)
+                        +- * Filter (13)
+                           +- * Scan ExistingRDD (12)
+
+
+(1) Scan ExistingRDD [codegen id : 1]
+Output [4]: [vacancy_id#0, publish_month#1, salary_net_rub#2, skills#3]
+Arguments: [vacancy_id#0, publish_month#1, salary_net_rub#2, skills#3], MapPartitionsRDD[4] at applySchemaToPythonRDD at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(2) Filter
+Input [4]: [vacancy_id#0, publish_month#1, salary_net_rub#2, skills#3]
+Condition : ((size(skills#3, true) > 0) AND (((size(array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false), true) > 0) AND isnotnull(array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false))) AND isnotnull(vacancy_id#0)))
+
+(3) Project
+Output [2]: [vacancy_id#0, array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+Input [4]: [vacancy_id#0, publish_month#1, salary_net_rub#2, skills#3]
+
+(4) Generate [codegen id : 2]
+Input [2]: [vacancy_id#0, skills#8]
+Arguments: posexplode(skills#8), [vacancy_id#0], false, [pos#14, skill#15]
+
+(5) Project [codegen id : 2]
+Output [3]: [vacancy_id#0, pos#14 AS p1#19, skill#15 AS k1#20]
+Input [3]: [vacancy_id#0, pos#14, skill#15]
+
+(6) Exchange
+Input [3]: [vacancy_id#0, p1#19, k1#20]
+Arguments: hashpartitioning(vacancy_id#0, 8), ENSURE_REQUIREMENTS, [plan_id=103]
+
+(7) Sort [codegen id : 3]
+Input [3]: [vacancy_id#0, p1#19, k1#20]
+Arguments: [vacancy_id#0 ASC NULLS FIRST], false, 0
+
+(8) ReusedExchange [Reuses operator id: 6]
+Output [3]: [vacancy_id#29, p2#24, k2#25]
+
+(9) Sort [codegen id : 6]
+Input [3]: [vacancy_id#29, p2#24, k2#25]
+Arguments: [vacancy_id#29 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin [codegen id : 7]
+Left keys [1]: [vacancy_id#0]
+Right keys [1]: [vacancy_id#29]
+Join type: Inner
+Join condition: (p1#19 < p2#24)
+
+(11) Project [codegen id : 7]
+Output [2]: [vacancy_id#0, concat_ws( + , k1#20, k2#25) AS stack#39]
+Input [6]: [vacancy_id#0, p1#19, k1#20, vacancy_id#29, p2#24, k2#25]
+
+(12) Scan ExistingRDD [codegen id : 8]
+Output [4]: [vacancy_id#45, publish_month#46, salary_net_rub#47, skills#48]
+Arguments: [vacancy_id#45, publish_month#46, salary_net_rub#47, skills#48], MapPartitionsRDD[4] at applySchemaToPythonRDD at NativeMethodAccessorImpl.java:0, ExistingRDD, UnknownPartitioning(0)
+
+(13) Filter [codegen id : 8]
+Input [4]: [vacancy_id#45, publish_month#46, salary_net_rub#47, skills#48]
+Condition : ((size(skills#48, true) > 0) AND isnotnull(vacancy_id#45))
+
+(14) Project [codegen id : 8]
+Output [2]: [vacancy_id#45, salary_net_rub#47]
+Input [4]: [vacancy_id#45, publish_month#46, salary_net_rub#47, skills#48]
+
+(15) Exchange
+Input [2]: [vacancy_id#45, salary_net_rub#47]
+Arguments: hashpartitioning(vacancy_id#45, 8), ENSURE_REQUIREMENTS, [plan_id=125]
+
+(16) Sort [codegen id : 9]
+Input [2]: [vacancy_id#45, salary_net_rub#47]
+Arguments: [vacancy_id#45 ASC NULLS FIRST], false, 0
+
+(17) SortMergeJoin [codegen id : 10]
+Left keys [1]: [vacancy_id#0]
+Right keys [1]: [vacancy_id#45]
+Join type: Inner
+Join condition: None
+
+(18) Project [codegen id : 10]
+Output [2]: [stack#39, salary_net_rub#47]
+Input [4]: [vacancy_id#0, stack#39, vacancy_id#45, salary_net_rub#47]
+
+(19) ObjectHashAggregate
+Input [2]: [stack#39, salary_net_rub#47]
+Keys [2]: [2 AS 2#76, stack#39]
+Functions [3]: [partial_count(1), partial_count(salary_net_rub#47), partial_percentile(salary_net_rub#47, 0.5, 1, 0, 0, false)]
+Aggregate Attributes [3]: [count#77L, count#78L, buf#79]
+Results [5]: [2#76, stack#39, count#80L, count#81L, buf#82]
+
+(20) Exchange
+Input [5]: [2#76, stack#39, count#80L, count#81L, buf#82]
+Arguments: hashpartitioning(2#76, stack#39, 8), ENSURE_REQUIREMENTS, [plan_id=188]
+
+(21) ObjectHashAggregate
+Input [5]: [2#76, stack#39, count#80L, count#81L, buf#82]
+Keys [2]: [2#76, stack#39]
+Functions [3]: [count(1), count(salary_net_rub#47), percentile(salary_net_rub#47, 0.5, 1, 0, 0, false)]
+Aggregate Attributes [3]: [count(1)#57L, count(salary_net_rub#47)#59L, percentile(salary_net_rub#47, 0.5, 1, 0, 0, false)#62]
+Results [4]: [stack#39, count(1)#57L AS vacancies#58L, count(salary_net_rub#47)#59L AS vacancies_with_salary#60L, percentile(salary_net_rub#47, 0.5, 1, 0, 0, false)#62 AS median_raw#61]
+
+(22) Project [codegen id : 11]
+Output [5]: [2 AS stack_size#38, stack#39, vacancies#58L, vacancies_with_salary#60L, CASE WHEN (vacancies_with_salary#60L >= 10) THEN round(median_raw#61, 2) END AS median_salary#68]
+Input [4]: [stack#39, vacancies#58L, vacancies_with_salary#60L, median_raw#61]
+
+
