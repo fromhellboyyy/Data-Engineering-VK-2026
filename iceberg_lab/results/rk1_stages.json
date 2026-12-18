@@ -1,0 +1,95 @@
+{
+ "application_id": "local-1797540457983",
+ "jobs": [
+  {
+   "jobId": 0,
+   "name": "collect at /work/rk1_pairs.py:77",
+   "status": "SUCCEEDED",
+   "stageIds": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "numTasks": 60
+  }
+ ],
+ "stages": [
+  {
+   "stageId": 3,
+   "name": "collect at /work/rk1_pairs.py:77",
+   "status": "COMPLETE",
+   "numTasks": 8,
+   "inputBytes": 0,
+   "shuffleReadBytes": 269494,
+   "shuffleWriteBytes": 0,
+   "rddIds": [
+    26,
+    25,
+    23,
+    24
+   ]
+  },
+  {
+   "stageId": 2,
+   "name": "collect at /work/rk1_pairs.py:77",
+   "status": "COMPLETE",
+   "numTasks": 8,
+   "inputBytes": 0,
+   "shuffleReadBytes": 130890,
+   "shuffleWriteBytes": 269494,
+   "rddIds": [
+    22,
+    10,
+    13,
+    18,
+    19,
+    11,
+    21,
+    20,
+    12,
+    17,
+    14
+   ]
+  },
+  {
+   "stageId": 1,
+   "name": "collect at /work/rk1_pairs.py:77",
+   "status": "COMPLETE",
+   "numTasks": 22,
+   "inputBytes": 0,
+   "shuffleReadBytes": 0,
+   "shuffleWriteBytes": 61043,
+   "rddIds": [
+    9,
+    5,
+    6,
+    4,
+    7,
+    2,
+    1,
+    0,
+    8,
+    3
+   ]
+  },
+  {
+   "stageId": 0,
+   "name": "collect at /work/rk1_pairs.py:77",
+   "status": "COMPLETE",
+   "numTasks": 22,
+   "inputBytes": 0,
+   "shuffleReadBytes": 0,
+   "shuffleWriteBytes": 8804,
+   "rddIds": [
+    16,
+    4,
+    2,
+    1,
+    15,
+    0,
+    3
+   ]
+  }
+ ]
+}

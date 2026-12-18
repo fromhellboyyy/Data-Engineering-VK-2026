@@ -1,0 +1,98 @@
+== Parsed Logical Plan ==
+'Project ['stack_size, 'stack, unresolvedalias(cast('vacancies as bigint), None), unresolvedalias(cast('vacancies_with_salary as bigint), None), CASE WHEN ('vacancies_with_salary >= 10) THEN round('median_raw, 2) END AS median_salary#68]
++- Aggregate [stack_size#38, stack#39], [stack_size#38, stack#39, count(1) AS vacancies#58L, count(salary_net_rub#47) AS vacancies_with_salary#60L, percentile(salary_net_rub#47, cast(0.5 as double), 1, 0, 0, false) AS median_raw#61]
+   +- Project [vacancy_id#0, stack_size#38, stack#39, salary_net_rub#47]
+      +- Join Inner, (vacancy_id#0 = vacancy_id#45)
+         :- Project [vacancy_id#0, 2 AS stack_size#38, concat_ws( + , k1#20, k2#25) AS stack#39]
+         :  +- Filter (p1#19 < p2#24)
+         :     +- Project [vacancy_id#0, p1#19, k1#20, p2#24, k2#25]
+         :        +- Join Inner, (vacancy_id#0 = vacancy_id#29)
+         :           :- Project [vacancy_id#0, pos#14 AS p1#19, skill#15 AS k1#20]
+         :           :  +- Project [vacancy_id#0, pos#14, skill#15]
+         :           :     +- Generate posexplode(skills#8), false, [pos#14, skill#15]
+         :           :        +- Project [vacancy_id#0, salary_net_rub#2, array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+         :           :           +- Filter (size(skills#3, true) > 0)
+         :           :              +- LogicalRDD [vacancy_id#0, publish_month#1, salary_net_rub#2, skills#3], false
+         :           +- Project [vacancy_id#29, pos#14 AS p2#24, skill#15 AS k2#25]
+         :              +- Project [vacancy_id#29, pos#14, skill#15]
+         :                 +- Generate posexplode(skills#8), false, [pos#14, skill#15]
+         :                    +- Project [vacancy_id#29, salary_net_rub#31, array_sort(skills#32, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+         :                       +- Filter (size(skills#32, true) > 0)
+         :                          +- LogicalRDD [vacancy_id#29, publish_month#30, salary_net_rub#31, skills#32], false
+         +- Project [vacancy_id#45, salary_net_rub#47]
+            +- Project [vacancy_id#45, salary_net_rub#47, array_sort(skills#48, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+               +- Filter (size(skills#48, true) > 0)
+                  +- LogicalRDD [vacancy_id#45, publish_month#46, salary_net_rub#47, skills#48], false
+
+== Analyzed Logical Plan ==
+stack_size: int, stack: string, vacancies: bigint, vacancies_with_salary: bigint, median_salary: double
+Project [stack_size#38, stack#39, cast(vacancies#58L as bigint) AS vacancies#69L, cast(vacancies_with_salary#60L as bigint) AS vacancies_with_salary#70L, CASE WHEN (vacancies_with_salary#60L >= cast(10 as bigint)) THEN round(median_raw#61, 2) END AS median_salary#68]
++- Aggregate [stack_size#38, stack#39], [stack_size#38, stack#39, count(1) AS vacancies#58L, count(salary_net_rub#47) AS vacancies_with_salary#60L, percentile(salary_net_rub#47, cast(0.5 as double), 1, 0, 0, false) AS median_raw#61]
+   +- Project [vacancy_id#0, stack_size#38, stack#39, salary_net_rub#47]
+      +- Join Inner, (vacancy_id#0 = vacancy_id#45)
+         :- Project [vacancy_id#0, 2 AS stack_size#38, concat_ws( + , k1#20, k2#25) AS stack#39]
+         :  +- Filter (p1#19 < p2#24)
+         :     +- Project [vacancy_id#0, p1#19, k1#20, p2#24, k2#25]
+         :        +- Join Inner, (vacancy_id#0 = vacancy_id#29)
+         :           :- Project [vacancy_id#0, pos#14 AS p1#19, skill#15 AS k1#20]
+         :           :  +- Project [vacancy_id#0, pos#14, skill#15]
+         :           :     +- Generate posexplode(skills#8), false, [pos#14, skill#15]
+         :           :        +- Project [vacancy_id#0, salary_net_rub#2, array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+         :           :           +- Filter (size(skills#3, true) > 0)
+         :           :              +- LogicalRDD [vacancy_id#0, publish_month#1, salary_net_rub#2, skills#3], false
+         :           +- Project [vacancy_id#29, pos#14 AS p2#24, skill#15 AS k2#25]
+         :              +- Project [vacancy_id#29, pos#14, skill#15]
+         :                 +- Generate posexplode(skills#8), false, [pos#14, skill#15]
+         :                    +- Project [vacancy_id#29, salary_net_rub#31, array_sort(skills#32, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+         :                       +- Filter (size(skills#32, true) > 0)
+         :                          +- LogicalRDD [vacancy_id#29, publish_month#30, salary_net_rub#31, skills#32], false
+         +- Project [vacancy_id#45, salary_net_rub#47]
+            +- Project [vacancy_id#45, salary_net_rub#47, array_sort(skills#48, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+               +- Filter (size(skills#48, true) > 0)
+                  +- LogicalRDD [vacancy_id#45, publish_month#46, salary_net_rub#47, skills#48], false
+
+== Optimized Logical Plan ==
+Project [2 AS stack_size#38, stack#39, vacancies#58L, vacancies_with_salary#60L, CASE WHEN (vacancies_with_salary#60L >= 10) THEN round(median_raw#61, 2) END AS median_salary#68]
++- Aggregate [2, stack#39], [stack#39, count(1) AS vacancies#58L, count(salary_net_rub#47) AS vacancies_with_salary#60L, percentile(salary_net_rub#47, 0.5, 1, 0, 0, false) AS median_raw#61]
+   +- Project [stack#39, salary_net_rub#47]
+      +- Join Inner, (vacancy_id#0 = vacancy_id#45)
+         :- Project [vacancy_id#0, concat_ws( + , k1#20, k2#25) AS stack#39]
+         :  +- Join Inner, ((p1#19 < p2#24) AND (vacancy_id#0 = vacancy_id#29))
+         :     :- Project [vacancy_id#0, pos#14 AS p1#19, skill#15 AS k1#20]
+         :     :  +- Generate posexplode(skills#8), [1], false, [pos#14, skill#15]
+         :     :     +- Project [vacancy_id#0, array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+         :     :        +- Filter ((size(skills#3, true) > 0) AND (((size(array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false), true) > 0) AND isnotnull(array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false))) AND isnotnull(vacancy_id#0)))
+         :     :           +- LogicalRDD [vacancy_id#0, publish_month#1, salary_net_rub#2, skills#3], false
+         :     +- Project [vacancy_id#29, pos#14 AS p2#24, skill#15 AS k2#25]
+         :        +- Generate posexplode(skills#8), [1], false, [pos#14, skill#15]
+         :           +- Project [vacancy_id#29, array_sort(skills#32, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+         :              +- Filter ((size(skills#32, true) > 0) AND (((size(array_sort(skills#32, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false), true) > 0) AND isnotnull(array_sort(skills#32, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false))) AND isnotnull(vacancy_id#29)))
+         :                 +- LogicalRDD [vacancy_id#29, publish_month#30, salary_net_rub#31, skills#32], false
+         +- Project [vacancy_id#45, salary_net_rub#47]
+            +- Filter ((size(skills#48, true) > 0) AND isnotnull(vacancy_id#45))
+               +- LogicalRDD [vacancy_id#45, publish_month#46, salary_net_rub#47, skills#48], false
+
+== Physical Plan ==
+*(11) Project [2 AS stack_size#38, stack#39, vacancies#58L, vacancies_with_salary#60L, CASE WHEN (vacancies_with_salary#60L >= 10) THEN round(median_raw#61, 2) END AS median_salary#68]
++- ObjectHashAggregate(keys=[2#76, stack#39], functions=[count(1), count(salary_net_rub#47), percentile(salary_net_rub#47, 0.5, 1, 0, 0, false)], output=[stack#39, vacancies#58L, vacancies_with_salary#60L, median_raw#61])
+   +- Exchange hashpartitioning(2#76, stack#39, 8), ENSURE_REQUIREMENTS, [plan_id=188]
+      +- ObjectHashAggregate(keys=[2 AS 2#76, stack#39], functions=[partial_count(1), partial_count(salary_net_rub#47), partial_percentile(salary_net_rub#47, 0.5, 1, 0, 0, false)], output=[2#76, stack#39, count#80L, count#81L, buf#82])
+         +- *(10) Project [stack#39, salary_net_rub#47]
+            +- *(10) SortMergeJoin [vacancy_id#0], [vacancy_id#45], Inner
+               :- *(7) Project [vacancy_id#0, concat_ws( + , k1#20, k2#25) AS stack#39]
+               :  +- *(7) SortMergeJoin [vacancy_id#0], [vacancy_id#29], Inner, (p1#19 < p2#24)
+               :     :- *(3) Sort [vacancy_id#0 ASC NULLS FIRST], false, 0
+               :     :  +- Exchange hashpartitioning(vacancy_id#0, 8), ENSURE_REQUIREMENTS, [plan_id=103]
+               :     :     +- *(2) Project [vacancy_id#0, pos#14 AS p1#19, skill#15 AS k1#20]
+               :     :        +- *(2) Generate posexplode(skills#8), [vacancy_id#0], false, [pos#14, skill#15]
+               :     :           +- Project [vacancy_id#0, array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false) AS skills#8]
+               :     :              +- Filter ((size(skills#3, true) > 0) AND (((size(array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false), true) > 0) AND isnotnull(array_sort(skills#3, lambdafunction(if ((isnull(lambda left#9) AND isnull(lambda right#10))) 0 else if (isnull(lambda left#9)) 1 else if (isnull(lambda right#10)) -1 else if ((lambda left#9 < lambda right#10)) -1 else if ((lambda left#9 > lambda right#10)) 1 else 0, lambda left#9, lambda right#10, false), false))) AND isnotnull(vacancy_id#0)))
+               :     :                 +- *(1) Scan ExistingRDD[vacancy_id#0,publish_month#1,salary_net_rub#2,skills#3]
+               :     +- *(6) Sort [vacancy_id#29 ASC NULLS FIRST], false, 0
+               :        +- ReusedExchange [vacancy_id#29, p2#24, k2#25], Exchange hashpartitioning(vacancy_id#0, 8), ENSURE_REQUIREMENTS, [plan_id=103]
+               +- *(9) Sort [vacancy_id#45 ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(vacancy_id#45, 8), ENSURE_REQUIREMENTS, [plan_id=125]
+                     +- *(8) Project [vacancy_id#45, salary_net_rub#47]
+                        +- *(8) Filter ((size(skills#48, true) > 0) AND isnotnull(vacancy_id#45))
+                           +- *(8) Scan ExistingRDD[vacancy_id#45,publish_month#46,salary_net_rub#47,skills#48]
+
