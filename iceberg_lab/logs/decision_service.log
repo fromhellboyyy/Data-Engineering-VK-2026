@@ -1,0 +1,154 @@
+2026-12-05T16:38:33 [decision_service] старт: группа=decision-service, модель=regex-rules-v1, пауза=1.5 c на вакансию
+2026-12-05T16:38:36 [decision_service] ASSIGN topic=vacancies partition=0: нет сохранённого offset, чтение с начала топика
+2026-12-05T16:39:31 [decision_service] #1 offset=0 vacancy_id=107146412 grade=lead work_format=гибрид
+2026-12-05T16:39:32 [decision_service] #2 offset=1 vacancy_id=107146296 grade=middle work_format=гибрид
+2026-12-05T16:39:34 [decision_service] #3 offset=2 vacancy_id=107143632 grade=middle work_format=гибрид
+2026-12-05T16:39:35 [decision_service] #4 offset=3 vacancy_id=107117660 grade=senior work_format=гибрид
+2026-12-05T16:39:37 [decision_service] #5 offset=4 vacancy_id=107081546 grade=unknown work_format=гибрид
+2026-12-05T16:39:38 [decision_service] #6 offset=5 vacancy_id=106715667 grade=lead work_format=гибрид
+2026-12-05T16:39:40 [decision_service] #7 offset=6 vacancy_id=106252385 grade=unknown work_format=офис
+2026-12-05T16:39:41 [decision_service] #8 offset=7 vacancy_id=105674828 grade=lead work_format=удалённо
+2026-12-05T16:39:43 [decision_service] #9 offset=8 vacancy_id=105674756 grade=unknown work_format=удалённо
+2026-12-05T16:39:44 [decision_service] #10 offset=9 vacancy_id=107011973 grade=unknown work_format=гибрид
+2026-12-05T16:39:46 [decision_service] #11 offset=10 vacancy_id=106990734 grade=unknown work_format=офис
+2026-12-05T16:39:47 [decision_service] #12 offset=11 vacancy_id=106978953 grade=unknown work_format=не указано
+2026-12-05T16:39:49 [decision_service] #13 offset=12 vacancy_id=106969350 grade=junior work_format=офис
+2026-12-05T16:39:50 [decision_service] #14 offset=13 vacancy_id=106957202 grade=unknown work_format=не указано
+2026-12-05T16:39:52 [decision_service] #15 offset=14 vacancy_id=99976603 grade=lead work_format=гибрид
+2026-12-05T16:39:53 [decision_service] #16 offset=15 vacancy_id=106926722 grade=unknown work_format=удалённо
+2026-12-05T16:39:55 [decision_service] #17 offset=16 vacancy_id=106072315 grade=unknown work_format=офис
+2026-12-05T16:40:22 [decision_service] старт: группа=decision-service, модель=regex-rules-v1, пауза=1.5 c на вакансию
+2026-12-05T16:40:40 [decision_service] ASSIGN topic=vacancies partition=0: продолжаю с offset 17
+2026-12-05T16:40:41 [decision_service] #1 offset=17 vacancy_id=106061293 grade=junior work_format=не указано
+2026-12-05T16:40:43 [decision_service] #2 offset=18 vacancy_id=106925585 grade=unknown work_format=гибрид
+2026-12-05T16:40:45 [decision_service] #3 offset=19 vacancy_id=106922083 grade=unknown work_format=удалённо
+2026-12-05T16:40:46 [decision_service] #4 offset=20 vacancy_id=106916327 grade=junior work_format=офис
+2026-12-05T16:40:48 [decision_service] #5 offset=21 vacancy_id=106901842 grade=middle work_format=не указано
+2026-12-05T16:40:49 [decision_service] #6 offset=22 vacancy_id=106901716 grade=unknown work_format=не указано
+2026-12-05T16:40:51 [decision_service] #7 offset=23 vacancy_id=106897216 grade=unknown work_format=удалённо
+2026-12-05T16:40:52 [decision_service] #8 offset=24 vacancy_id=106892156 grade=unknown work_format=гибрид
+2026-12-05T16:40:54 [decision_service] #9 offset=25 vacancy_id=106882779 grade=junior work_format=не указано
+2026-12-05T16:40:55 [decision_service] #10 offset=26 vacancy_id=106882028 grade=unknown work_format=гибрид
+2026-12-05T16:40:57 [decision_service] #11 offset=27 vacancy_id=106880198 grade=lead work_format=не указано
+2026-12-05T16:40:58 [decision_service] #12 offset=28 vacancy_id=106314212 grade=unknown work_format=офис
+2026-12-05T16:41:00 [decision_service] #13 offset=29 vacancy_id=106268649 grade=unknown work_format=гибрид
+2026-12-05T16:41:01 [decision_service] #14 offset=30 vacancy_id=106268019 grade=unknown work_format=офис
+2026-12-05T16:41:03 [decision_service] #15 offset=31 vacancy_id=106872600 grade=unknown work_format=удалённо
+2026-12-05T16:41:04 [decision_service] #16 offset=32 vacancy_id=106848713 grade=senior work_format=гибрид
+2026-12-05T16:41:06 [decision_service] #17 offset=33 vacancy_id=106840046 grade=senior work_format=гибрид
+2026-12-05T16:41:07 [decision_service] #18 offset=34 vacancy_id=106832951 grade=unknown work_format=не указано
+2026-12-05T16:41:09 [decision_service] #19 offset=35 vacancy_id=106831621 grade=middle work_format=удалённо
+2026-12-05T16:41:10 [decision_service] #20 offset=36 vacancy_id=106786723 grade=lead work_format=не указано
+2026-12-05T16:41:12 [decision_service] #21 offset=37 vacancy_id=106786616 grade=unknown work_format=гибрид
+2026-12-05T16:41:13 [decision_service] #22 offset=38 vacancy_id=106785985 grade=lead work_format=не указано
+2026-12-05T16:41:15 [decision_service] #23 offset=39 vacancy_id=106782703 grade=lead work_format=гибрид
+2026-12-05T16:41:16 [decision_service] #24 offset=40 vacancy_id=106781966 grade=middle work_format=удалённо
+2026-12-05T16:41:18 [decision_service] #25 offset=41 vacancy_id=106762758 grade=unknown work_format=гибрид
+2026-12-05T16:41:19 [decision_service] #26 offset=42 vacancy_id=106759572 grade=unknown work_format=гибрид
+2026-12-05T16:41:21 [decision_service] #27 offset=43 vacancy_id=106758149 grade=unknown work_format=не указано
+2026-12-05T16:41:22 [decision_service] #28 offset=44 vacancy_id=106757082 grade=unknown work_format=не указано
+2026-12-05T16:41:24 [decision_service] #29 offset=45 vacancy_id=106737743 grade=middle work_format=удалённо
+2026-12-05T16:41:25 [decision_service] #30 offset=46 vacancy_id=106736713 grade=unknown work_format=гибрид
+2026-12-05T16:41:27 [decision_service] #31 offset=47 vacancy_id=106730358 grade=unknown work_format=офис
+2026-12-05T16:41:29 [decision_service] #32 offset=48 vacancy_id=106716846 grade=middle work_format=офис
+2026-12-05T16:41:30 [decision_service] #33 offset=49 vacancy_id=106696806 grade=lead work_format=не указано
+2026-12-05T16:41:32 [decision_service] #34 offset=50 vacancy_id=106696768 grade=lead work_format=гибрид
+2026-12-05T16:41:33 [decision_service] #35 offset=51 vacancy_id=106694348 grade=lead work_format=гибрид
+2026-12-05T16:41:35 [decision_service] #36 offset=52 vacancy_id=106692898 grade=unknown work_format=гибрид
+2026-12-05T16:41:36 [decision_service] #37 offset=53 vacancy_id=106687477 grade=lead work_format=удалённо
+2026-12-05T16:41:38 [decision_service] #38 offset=54 vacancy_id=106683036 grade=unknown work_format=гибрид
+2026-12-05T16:41:39 [decision_service] #39 offset=55 vacancy_id=106682963 grade=lead work_format=не указано
+2026-12-05T16:41:41 [decision_service] #40 offset=56 vacancy_id=103930800 grade=middle work_format=гибрид
+2026-12-05T16:41:42 [decision_service] #41 offset=57 vacancy_id=106670560 grade=junior work_format=гибрид
+2026-12-05T16:41:44 [decision_service] #42 offset=58 vacancy_id=106659255 grade=unknown work_format=гибрид
+2026-12-05T16:41:45 [decision_service] #43 offset=59 vacancy_id=106655001 grade=middle work_format=гибрид
+2026-12-05T16:41:47 [decision_service] #44 offset=60 vacancy_id=106654783 grade=unknown work_format=не указано
+2026-12-05T16:41:48 [decision_service] #45 offset=61 vacancy_id=106653577 grade=unknown work_format=гибрид
+2026-12-05T16:41:50 [decision_service] #46 offset=62 vacancy_id=106653136 grade=unknown work_format=офис
+2026-12-05T16:41:51 [decision_service] #47 offset=63 vacancy_id=106637826 grade=unknown work_format=гибрид
+2026-12-05T16:41:53 [decision_service] #48 offset=64 vacancy_id=106629430 grade=senior work_format=гибрид
+2026-12-05T16:41:54 [decision_service] #49 offset=65 vacancy_id=106613799 grade=lead work_format=удалённо
+2026-12-05T16:41:56 [decision_service] #50 offset=66 vacancy_id=106607893 grade=middle work_format=удалённо
+2026-12-05T16:41:57 [decision_service] #51 offset=67 vacancy_id=106569476 grade=unknown work_format=не указано
+2026-12-05T16:41:59 [decision_service] #52 offset=68 vacancy_id=106568731 grade=junior work_format=гибрид
+2026-12-05T16:42:00 [decision_service] #53 offset=69 vacancy_id=106566708 grade=lead work_format=гибрид
+2026-12-05T16:42:02 [decision_service] #54 offset=70 vacancy_id=106564960 grade=unknown work_format=гибрид
+2026-12-05T16:42:03 [decision_service] #55 offset=71 vacancy_id=106564924 grade=lead work_format=гибрид
+2026-12-05T16:42:05 [decision_service] #56 offset=72 vacancy_id=106564154 grade=unknown work_format=офис
+2026-12-05T16:42:06 [decision_service] #57 offset=73 vacancy_id=106563159 grade=middle work_format=не указано
+2026-12-05T16:42:08 [decision_service] #58 offset=74 vacancy_id=106562908 grade=unknown work_format=гибрид
+2026-12-05T16:42:10 [decision_service] #59 offset=75 vacancy_id=106559488 grade=unknown work_format=не указано
+2026-12-05T16:42:11 [decision_service] #60 offset=76 vacancy_id=106551838 grade=unknown work_format=удалённо
+2026-12-05T16:42:13 [decision_service] #61 offset=77 vacancy_id=106374715 grade=unknown work_format=офис
+2026-12-05T16:42:14 [decision_service] #62 offset=78 vacancy_id=106532665 grade=lead work_format=удалённо
+2026-12-05T16:42:16 [decision_service] #63 offset=79 vacancy_id=106522515 grade=unknown work_format=не указано
+2026-12-05T16:42:17 [decision_service] #64 offset=80 vacancy_id=106521743 grade=unknown work_format=не указано
+2026-12-05T16:42:19 [decision_service] #65 offset=81 vacancy_id=106520679 grade=unknown work_format=не указано
+2026-12-05T16:42:20 [decision_service] #66 offset=82 vacancy_id=106512885 grade=middle work_format=удалённо
+2026-12-05T16:42:22 [decision_service] #67 offset=83 vacancy_id=106509808 grade=unknown work_format=удалённо
+2026-12-05T16:42:23 [decision_service] #68 offset=84 vacancy_id=106505732 grade=middle work_format=не указано
+2026-12-05T16:42:25 [decision_service] #69 offset=85 vacancy_id=106502987 grade=unknown work_format=гибрид
+2026-12-05T16:42:26 [decision_service] #70 offset=86 vacancy_id=106502324 grade=lead work_format=не указано
+2026-12-05T16:42:28 [decision_service] #71 offset=87 vacancy_id=106499767 grade=middle work_format=гибрид
+2026-12-05T16:42:29 [decision_service] #72 offset=88 vacancy_id=106499476 grade=lead work_format=гибрид
+2026-12-05T16:42:31 [decision_service] #73 offset=89 vacancy_id=106494601 grade=unknown work_format=гибрид
+2026-12-05T16:42:32 [decision_service] #74 offset=90 vacancy_id=106487962 grade=unknown work_format=офис
+2026-12-05T16:42:34 [decision_service] #75 offset=91 vacancy_id=106463282 grade=middle work_format=офис
+2026-12-05T16:42:35 [decision_service] #76 offset=92 vacancy_id=106431631 grade=lead work_format=офис
+2026-12-05T16:42:37 [decision_service] #77 offset=93 vacancy_id=106403764 grade=unknown work_format=офис
+2026-12-05T16:42:38 [decision_service] #78 offset=94 vacancy_id=106306842 grade=unknown work_format=гибрид
+2026-12-05T16:42:40 [decision_service] #79 offset=95 vacancy_id=106469657 grade=lead work_format=не указано
+2026-12-05T16:42:42 [decision_service] #80 offset=96 vacancy_id=106468533 grade=unknown work_format=не указано
+2026-12-05T16:42:43 [decision_service] #81 offset=97 vacancy_id=106468141 grade=unknown work_format=гибрид
+2026-12-05T16:42:45 [decision_service] #82 offset=98 vacancy_id=106468116 grade=unknown work_format=не указано
+2026-12-05T16:42:46 [decision_service] #83 offset=99 vacancy_id=106460584 grade=unknown work_format=не указано
+2026-12-05T16:42:48 [decision_service] #84 offset=100 vacancy_id=106459490 grade=middle work_format=удалённо
+2026-12-05T16:42:49 [decision_service] #85 offset=101 vacancy_id=106455524 grade=lead work_format=офис
+2026-12-05T16:42:51 [decision_service] #86 offset=102 vacancy_id=106454517 grade=senior work_format=удалённо
+2026-12-05T16:42:52 [decision_service] #87 offset=103 vacancy_id=106454307 grade=unknown work_format=гибрид
+2026-12-05T16:42:54 [decision_service] #88 offset=104 vacancy_id=106450766 grade=unknown work_format=гибрид
+2026-12-05T16:42:55 [decision_service] #89 offset=105 vacancy_id=106449626 grade=senior work_format=не указано
+2026-12-05T16:42:57 [decision_service] #90 offset=106 vacancy_id=106442771 grade=unknown work_format=гибрид
+2026-12-05T16:42:58 [decision_service] #91 offset=107 vacancy_id=106441369 grade=unknown work_format=гибрид
+2026-12-05T16:43:00 [decision_service] #92 offset=108 vacancy_id=106432152 grade=unknown work_format=удалённо
+2026-12-05T16:43:01 [decision_service] #93 offset=109 vacancy_id=106430973 grade=unknown work_format=гибрид
+2026-12-05T16:43:03 [decision_service] #94 offset=110 vacancy_id=106428192 grade=junior work_format=офис
+2026-12-05T16:43:05 [decision_service] #95 offset=111 vacancy_id=106427229 grade=unknown work_format=гибрид
+2026-12-05T16:43:06 [decision_service] #96 offset=112 vacancy_id=106420521 grade=unknown work_format=удалённо
+2026-12-05T16:43:08 [decision_service] #97 offset=113 vacancy_id=105971153 grade=lead work_format=офис
+2026-12-05T16:43:09 [decision_service] #98 offset=114 vacancy_id=106412757 grade=unknown work_format=не указано
+2026-12-05T16:43:11 [decision_service] #99 offset=115 vacancy_id=106410304 grade=unknown work_format=гибрид
+2026-12-05T16:43:12 [decision_service] #100 offset=116 vacancy_id=106409367 grade=unknown work_format=гибрид
+2026-12-05T16:43:14 [decision_service] #101 offset=117 vacancy_id=106399133 grade=middle work_format=гибрид
+2026-12-05T16:43:15 [decision_service] #102 offset=118 vacancy_id=106395508 grade=senior work_format=не указано
+2026-12-05T16:43:17 [decision_service] #103 offset=119 vacancy_id=106395215 grade=unknown work_format=офис
+2026-12-05T16:43:18 [decision_service] #104 offset=120 vacancy_id=106394205 grade=middle work_format=гибрид
+2026-12-05T16:43:20 [decision_service] #105 offset=121 vacancy_id=106392080 grade=junior work_format=не указано
+2026-12-05T16:43:21 [decision_service] #106 offset=122 vacancy_id=106387081 grade=unknown work_format=не указано
+2026-12-05T16:43:23 [decision_service] #107 offset=123 vacancy_id=106386602 grade=unknown work_format=офис
+2026-12-05T16:43:24 [decision_service] #108 offset=124 vacancy_id=106377971 grade=lead work_format=гибрид
+2026-12-05T16:43:26 [decision_service] #109 offset=125 vacancy_id=106377647 grade=unknown work_format=не указано
+2026-12-05T16:43:27 [decision_service] #110 offset=126 vacancy_id=106377112 grade=unknown work_format=гибрид
+2026-12-05T16:43:29 [decision_service] #111 offset=127 vacancy_id=106374734 grade=middle work_format=гибрид
+2026-12-05T16:43:30 [decision_service] #112 offset=128 vacancy_id=106374226 grade=unknown work_format=гибрид
+2026-12-05T16:43:32 [decision_service] #113 offset=129 vacancy_id=106372055 grade=unknown work_format=не указано
+2026-12-05T16:43:33 [decision_service] #114 offset=130 vacancy_id=106371034 grade=unknown work_format=гибрид
+2026-12-05T16:43:35 [decision_service] #115 offset=131 vacancy_id=106367699 grade=unknown work_format=гибрид
+2026-12-05T16:43:36 [decision_service] #116 offset=132 vacancy_id=106365524 grade=lead work_format=офис
+2026-12-05T16:43:38 [decision_service] #117 offset=133 vacancy_id=106361133 grade=unknown work_format=офис
+2026-12-05T16:43:39 [decision_service] #118 offset=134 vacancy_id=106360741 grade=middle work_format=офис
+2026-12-05T16:43:41 [decision_service] #119 offset=135 vacancy_id=104796412 grade=unknown work_format=не указано
+2026-12-05T16:43:42 [decision_service] #120 offset=136 vacancy_id=101410326 grade=junior work_format=офис
+2026-12-05T16:43:44 [decision_service] #121 offset=137 vacancy_id=106351705 grade=unknown work_format=удалённо
+2026-12-05T16:43:46 [decision_service] #122 offset=138 vacancy_id=106350197 grade=unknown work_format=гибрид
+2026-12-05T16:43:47 [decision_service] #123 offset=139 vacancy_id=106349189 grade=unknown work_format=удалённо
+2026-12-05T16:43:49 [decision_service] #124 offset=140 vacancy_id=106348031 grade=unknown work_format=удалённо
+2026-12-05T16:43:50 [decision_service] #125 offset=141 vacancy_id=106346222 grade=unknown work_format=гибрид
+2026-12-05T16:43:52 [decision_service] #126 offset=142 vacancy_id=106340142 grade=unknown work_format=не указано
+2026-12-05T16:43:53 [decision_service] #127 offset=143 vacancy_id=106335751 grade=unknown work_format=удалённо
+2026-12-05T16:43:55 [decision_service] #128 offset=144 vacancy_id=106334256 grade=junior work_format=не указано
+2026-12-05T16:43:57 [decision_service] #129 offset=145 vacancy_id=106333704 grade=junior work_format=не указано
+2026-12-05T16:43:59 [decision_service] #130 offset=146 vacancy_id=106326902 grade=senior work_format=удалённо
+2026-12-05T16:44:00 [decision_service] #131 offset=147 vacancy_id=106326405 grade=unknown work_format=не указано
+2026-12-05T16:44:02 [decision_service] #132 offset=148 vacancy_id=106325662 grade=senior work_format=не указано
+2026-12-05T16:44:03 [decision_service] #133 offset=149 vacancy_id=106324193 grade=unknown work_format=не указано
